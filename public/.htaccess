@@ -2,10 +2,11 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
-# À décommenter une fois le certificat SSL actif (voir README).
-# RewriteEngine On
-# RewriteCond %{HTTPS} !=on
-# RewriteRule ^ https://croisier.eu%{REQUEST_URI} [R=301,L]
+# Tout passe par https://croisier.eu
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://croisier.eu%{REQUEST_URI} [R=301,L]
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
