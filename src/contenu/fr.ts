@@ -3,6 +3,8 @@ import type { Contenu } from './types';
 export const fr: Contenu = {
   langue: 'fr',
   locale: 'fr_FR',
+  image: '/og.png',
+  autreLangue: { code: 'en', nom: 'English', chemin: '/en/' },
   meta: {
     titre: 'Maxime Croisier, développeur logiciel et IA agentique',
     description:

@@ -11,7 +11,9 @@ import Texte from './Texte.astro';
 interface Props { c: Contenu }
 const { c } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL('/og.png', Astro.site).href;
+const image = new URL(c.image, Astro.site).href;
+const autre = new URL(c.autreLangue.chemin, Astro.site).href;
+const defaut = new URL('/', Astro.site).href;
 let rang = 0;
 const lettres = c.nom.split(' ').map((mot) => [...mot].map((l) => ({ l, i: rang++ })));
 const fiche = {
@@ -32,6 +34,9 @@ const fiche = {
     <title>{c.meta.titre}</title>
     <meta name="description" content={c.meta.description} />
     <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang={c.langue} href={url} />
+    <link rel="alternate" hreflang={c.autreLangue.code} href={autre} />
+    <link rel="alternate" hreflang="x-default" href={defaut} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
@@ -58,7 +63,10 @@ const fiche = {
           <a href="#competences">{c.nav.competences}</a>
           <a href="#contact">{c.nav.contact}</a>
         </nav>
-        <button id="pause" type="button" hidden data-pause={c.actions.pause} data-reprendre={c.actions.reprendre}>{c.actions.pause}</button>
+        <div class="outils">
+          <a href={c.autreLangue.chemin} lang={c.autreLangue.code} hreflang={c.autreLangue.code}>{c.autreLangue.nom}</a>
+          <button id="pause" type="button" hidden data-pause={c.actions.pause} data-reprendre={c.actions.reprendre}>{c.actions.pause}</button>
+        </div>
       </div>
       <div class="cadre presentation">
         <h1>

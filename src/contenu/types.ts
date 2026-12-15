@@ -15,6 +15,9 @@ export interface Projet {
 export interface Contenu {
   langue: string;
   locale: string;
+  /** Image de partage, dans public/. */
+  image: string;
+  autreLangue: { code: string; nom: string; chemin: string };
   meta: { titre: string; description: string };
   nom: string;
   accroche: string;

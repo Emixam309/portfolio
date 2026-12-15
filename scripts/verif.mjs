@@ -48,19 +48,20 @@ test('le bouton arrête le fond', a === (await page.evaluate(() => document.quer
 test('aucune requête externe', !externes.length, externes.join());
 test('aucune erreur JavaScript', !erreurs.length, erreurs.join());
 
-for (const largeur of [320, 390, 768, 1280]) {
+for (const chemin of ['', 'en/']) for (const largeur of [320, 390, 768, 1280]) {
   await page.setViewportSize({ width: largeur, height: 800 });
+  await page.goto(url + chemin);
   const trop = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  test(`pas de débordement à ${largeur} px`, trop <= 0, `${trop} px`);
+  test(`pas de débordement à ${largeur} px (/${chemin})`, trop <= 0, `${trop} px`);
 }
 
 const calme = await navigateur.newContext({ reducedMotion: 'reduce' });
-for (const palette of ['ambre', 'glace']) {
+for (const [palette, chemin] of [['ambre', ''], ['glace', ''], ['ambre', 'en/'], ['ambre', '404.html']]) {
   const p = await calme.newPage();
-  await p.goto(url);
+  await p.goto(url + chemin);
   await p.evaluate((v) => { document.documentElement.dataset.palette = v; }, palette);
   const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
-  test(`accessibilité axe (${palette})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
+  test(`accessibilité axe (${palette}, /${chemin})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
   await p.close();
 }
 const p = await calme.newPage();
@@ -68,6 +69,12 @@ await p.goto(url);
 await p.keyboard.press('Tab');
 test('lien d’évitement au premier Tab', await p.evaluate(() => document.activeElement.className === 'evitement'));
 test('animations coupées sur demande', await p.evaluate(() => document.getAnimations().length === 0));
+
+await p.goto(url);
+await p.click('a[hreflang="en"]');
+const versEn = p.url() === `${url}en/` && (await p.getAttribute('html', 'lang')) === 'en';
+await p.click('a[hreflang="fr"]');
+test('changement de langue dans les deux sens', versEn && p.url() === url && (await p.getAttribute('html', 'lang')) === 'fr');
 
 const sansJs = await (await navigateur.newContext({ javaScriptEnabled: false })).newPage();
 await sansJs.goto(url);

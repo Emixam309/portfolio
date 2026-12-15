@@ -18,41 +18,19 @@ npm run preview   # sert dist/
 | `npm run todo` | liste les textes à compléter |
 | `npm run fuites` | cherche téléphones, clés et termes privés dans les fichiers, `dist/` et l'historique Git |
 | `npm run verif` | teste `dist/` dans Chrome : accessibilité, mobile, clavier, animations |
-| `npm run og` | recrée l'image de partage (après un `build`), puis relancer `build` |
+| `npm run og` | recrée les images de partage (après un `build`), puis relancer `build` |
 
 Pour `npm run fuites`, créer un fichier `.fuites-locales` avec un terme interdit par ligne. Git l'ignore.
 
 ## Modifier le site
 
-- **Textes :** `src/contenu/fr.ts`. Un passage `[[...]]` s'affiche comme un TODO.
+- **Textes :** `src/contenu/fr.ts` et `src/contenu/en.ts`, à modifier ensemble. Un passage `[[...]]` s'affiche comme un TODO.
 - **Liens, CV et style :** `src/config.ts`. Pour le CV, déposer un PDF **sans téléphone ni adresse** dans `public/` et renseigner `cv`.
-- **Anglais :** créer `src/contenu/en.ts`, l'ajouter à `src/contenu/index.ts`, puis créer `src/pages/en/index.astro`. Ajouter alors un lien entre les langues et les balises `hreflang`.
-
-## Mise en ligne sur OVH
-
-1. Dans l'espace client, activer l'hébergement gratuit du domaine, puis le SFTP (onglet FTP-SSH). Vérifier que le certificat SSL est disponible et actif.
-2. Récupérer la clé publique du serveur avec `ssh-keyscan <serveur SFTP>`. Elle permet de vérifier que l'envoi se fait bien vers OVH.
-3. Sur GitHub, dans *Settings > Secrets and variables > Actions*, ajouter les secrets `OVH_HOST`, `OVH_USERNAME`, `OVH_PASSWORD` et `OVH_HOST_KEY`, puis la variable `OVH_DEPLOY` avec la valeur `true`.
-4. Chaque push sur `main` construit, vérifie et envoie le site. **L'envoi remplace tout le contenu de `www/`.** Il est refusé tant qu'il reste un TODO.
-5. Quand `https://croisier.eu` répond, décommenter la redirection HTTPS dans `public/.htaccess`.
-
-Pour un envoi manuel, lancer `npm run build` et copier le contenu de `dist/` dans `www/` avec FileZilla, sans oublier `.htaccess`.
 
 ## Docker
 
 ```sh
 docker compose up -d --build      # http://localhost:8088, ou PORT=9000 docker compose up -d --build
-```
-
-Le conteneur sert le site en HTTP : le HTTPS est à gérer par un reverse proxy placé devant. Exemple avec Caddy :
-
-```caddyfile
-croisier.eu {
-	reverse_proxy <ip-du-serveur>:8088
-}
-www.croisier.eu {
-	redir https://croisier.eu{uri} permanent
-}
 ```
 
 ## DNS
