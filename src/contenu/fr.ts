@@ -54,6 +54,19 @@ export const fr: Contenu = {
         noteLien: 'Code publié après la réécriture.',
       },
       {
+        id: 'bibliotheque-mangas',
+        titre: 'Une bibliothèque de mangas, plusieurs sources',
+        stack: 'Python, FastAPI, React, PostgreSQL (pgvector), Celery, Redis, LLM local, MCP',
+        visuel: 'sources',
+        probleme:
+          'Chaque site de mangas a sa façon de décrire une œuvre : titres, langues, numéros, tags. La même peut donc apparaître plusieurs fois sous des noms différents. Je ne connaissais aucun programme qui faisait ce dont j’avais besoin.',
+        construit:
+          'Une application qui consulte plusieurs sites, met leurs métadonnées au même format et regroupe les versions d’une même œuvre, quelle que soit la langue. Elle recommande ensuite des lectures selon mes goûts, grâce à des embeddings.',
+        choix:
+          'Un agent IA aide à corriger le catalogue, mais il ne modifie rien lui-même. Il propose un plan d’actions prédéfinies, je vois l’avant/après, puis je valide. Il fonctionne avec un LLM local, ou avec Claude Code par MCP pour les gros lots.',
+        noteLien: 'Projet privé, code non publié.',
+      },
+      {
         id: 'homelab',
         titre: 'Mon homelab, du commit au déploiement',
         stack: 'Unraid, Docker Compose, Gitea Actions, Caddy, Authentik, CrowdSec',
@@ -121,6 +134,14 @@ export const fr: Contenu = {
       { mots: '« Encore un chapitre ! »', qui: 'personnage' },
       { mots: 'supplia-t-il.', qui: 'narrateur' },
     ],
+    sources: {
+      sites: [
+        { titre: 'Land of the Lustrous', genre: ['', '', 'Fantasy'], autreGenre: 'Action', tome: ['Vol. ', '3', ''], langue: ['', 'EN', 'GLISH'] },
+        { titre: 'L’Ère des Cristaux', genre: ['', 'Fantaisie', ''], tome: ['T0', '3', ''], langue: ['', 'FR', 'ANÇAIS'] },
+      ],
+      principal: 1,
+      champs: ['Genre', 'Tome', 'Langues'],
+    },
     etapes: ['Commit', 'Tests', 'Image', 'En ligne'],
     chat: ['/oracle Ça va compiler ?', 'Je suis formel : Oui !'],
   },

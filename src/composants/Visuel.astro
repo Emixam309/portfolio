@@ -5,6 +5,32 @@ import Texte from './Texte.astro';
 interface Props { type: Projet['visuel']; v: Contenu['visuels'] }
 const { type, v } = Astro.props;
 
+// Métadonnées : chaque mot va de sa place sur le site (de) à sa place dans la fiche (a).
+// Le retard dépend du champ, jamais du site : les deux mots d'une paire partent et arrivent ensemble.
+// Repère de 270 × 208, [x, y, taille du texte].
+type Place = [x: number, y: number, taille: number];
+const trajet = (de: Place, a: Place, retard: number) =>
+  `--x:${a[0]};--y:${a[1]};--t:${a[2]};--dx:${de[0] - a[0]};--dy:${de[1] - a[1]};--s:${(de[2] / a[2]).toFixed(4)};--d:${retard}s`;
+const DEPART: { titre: Place; genre: Place; autreGenre: Place; tome: Place; langue: Place }[] = [
+  { titre: [0, 22, 25], genre: [0, 58, 17], autreGenre: [76, 58, 17], tome: [170, 58, 17], langue: [195, 58, 17] },
+  { titre: [0, 152, 25], genre: [137, 188, 17], autreGenre: [219, 188, 17], tome: [116, 188, 17], langue: [0, 188, 17] },
+];
+// « Action » se place après le genre principal, plus long en français.
+const xAction = v.sources.sites[v.sources.principal]!.genre[1].length > 8 ? 204 : 194;
+const mots = v.sources.sites.flatMap((s, i) => {
+  const rang = i === v.sources.principal ? 0 : 1;
+  const de = structuredClone(DEPART[i]!);
+  if (i === 0 && !s.autreGenre) { de.tome[0] = 108; de.langue[0] = 133; } // pas de second genre : on resserre la ligne
+  const double = rang ? 'valeur double' : 'valeur'; // masqué dès qu'il a rejoint l'autre
+  return [
+    { genre: rang ? 'second' : 'premier', brut: ['', s.titre, ''], style: trajet(de.titre, rang ? [16, 45, 18] : [16, 8, 28], 0) },
+    { genre: 'valeur', brut: s.genre, style: trajet(de.genre, [112, 98, 19], 0.15) },
+    ...(s.autreGenre ? [{ genre: 'valeur', brut: ['', s.autreGenre, ''], style: trajet(de.autreGenre, [xAction, 98, 19], 0.15) }] : []),
+    { genre: double, brut: s.tome, style: trajet(de.tome, [112, 130, 19], 0.3) },
+    { genre: 'valeur', brut: s.langue, style: trajet(de.langue, [112 + rang * 34, 162, 19], 0.45) },
+  ];
+});
+
 const BARRES = 24;
 const PAS = 0.15; // secondes entre deux barres
 const total = v.phrase.reduce((n, p) => n + p.mots.length, 0);
@@ -29,6 +55,18 @@ const barres = Array.from({ length: BARRES }, (_, i) => ({
       {phrase.map((p) => p.mots.map((m) => <b class={p.qui} style={`--d:${m.delai.toFixed(2)}s`}>{m.mot}</b>))}
     </p>
     <div class="voix">{barres.map((b, i) => <i class={b.narrateur ? 'narrateur' : ''} style={`--h:${b.h};--d:${(i * PAS).toFixed(2)}s`} />)}</div>
+  )}
+  {type === 'sources' && (
+    <div class="sources">
+      <small style="--x:0;--y:0">Site 1</small>
+      <small style="--x:0;--y:130">Site 2</small>
+      {mots.map((m) => (
+        <b class={m.genre} style={m.style}>
+          {m.brut[0] && <s class="avant">{m.brut[0]}</s>}{m.brut[1]}{m.brut[2] && <s class="apres">{m.brut[2]}</s>}
+        </b>
+      ))}
+      {v.sources.champs.map((c, i) => <i style={`--x:16;--y:${101 + i * 32};--d:${(0.15 + i * 0.15).toFixed(2)}s`}>{c}</i>)}
+    </div>
   )}
   {type === 'chaine' && (
     <div class="etapes">{v.etapes.map((e) => <span>{e}</span>)}</div>

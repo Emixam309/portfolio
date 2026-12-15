@@ -7,10 +7,13 @@ export interface Projet {
   construit: string;
   choix: string;
   autrement?: string;
-  visuel: 'voix' | 'chaine' | 'chat';
+  visuel: 'voix' | 'sources' | 'chaine' | 'chat';
   lien?: { texte: string; url: string };
   noteLien?: string;
 }
+
+/** Texte brut d'un site : superflu avant, partie utile, superflu après. */
+export type Brut = [avant: string, utile: string, apres: string];
 
 export interface Contenu {
   langue: string;
@@ -29,5 +32,5 @@ export interface Contenu {
   parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; texte: string }[] };
   competences: { titre: string; liste: { nom: string; valeurs: string }[] };
   contact: { titre: string; texte: string };
-  visuels: { phrase: { mots: string; qui: 'personnage' | 'narrateur' }[]; etapes: string[]; chat: string[] };
+  visuels: { phrase: { mots: string; qui: 'personnage' | 'narrateur' }[]; sources: { sites: { titre: string; genre: Brut; autreGenre?: string; tome: Brut; langue: Brut }[]; principal: number; champs: string[] }; etapes: string[]; chat: string[] };
 }

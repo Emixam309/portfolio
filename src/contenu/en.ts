@@ -54,6 +54,19 @@ export const en: Contenu = {
         noteLien: 'Code to be published after the rewrite.',
       },
       {
+        id: 'bibliotheque-mangas',
+        titre: 'One manga library, many sources',
+        stack: 'Python, FastAPI, React, PostgreSQL (pgvector), Celery, Redis, local LLM, MCP',
+        visuel: 'sources',
+        probleme:
+          'Every manga site describes a work in its own way: titles, languages, numbering, tags. The same one can therefore show up several times under different names. I did not know of any program that did what I needed.',
+        construit:
+          'An application that queries several sites, converts their metadata to a single format and groups the versions of the same work, whatever the language. It then recommends what to read based on my tastes, using embeddings.',
+        choix:
+          'An AI agent helps correct the catalogue, but it changes nothing by itself. It proposes a plan made of predefined actions, I see the before and after, then I approve it. It runs on a local LLM, or with Claude Code over MCP for large batches.',
+        noteLien: 'Private project, code not published.',
+      },
+      {
         id: 'homelab',
         titre: 'My homelab, from commit to deployment',
         stack: 'Unraid, Docker Compose, Gitea Actions, Caddy, Authentik, CrowdSec',
@@ -121,6 +134,14 @@ export const en: Contenu = {
       { mots: '“One more chapter!”', qui: 'personnage' },
       { mots: 'he begged.', qui: 'narrateur' },
     ],
+    sources: {
+      sites: [
+        { titre: 'Land of the Lustrous', genre: ['', 'Fantasy', ''], tome: ['Vol. ', '3', ''], langue: ['', 'EN', 'GLISH'] },
+        { titre: 'L’Ère des Cristaux', genre: ['', '', 'Fantaisie'], autreGenre: 'Action', tome: ['T0', '3', ''], langue: ['', 'FR', 'ANÇAIS'] },
+      ],
+      principal: 0,
+      champs: ['Genre', 'Volume', 'Languages'],
+    },
     etapes: ['Commit', 'Tests', 'Image', 'Live'],
     chat: ['/oracle Will it compile?', 'I am positive: Yes!'],
   },

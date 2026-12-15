@@ -84,6 +84,19 @@ h4 { font-size: 1.08rem; margin-bottom: 6px; }
 .cases { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
 .cases i { height: 17px; border-radius: 3px; background: var(--trait); }
 .cases i:nth-child(7n + 3) { background: var(--deux); }
+.sources { position: relative; max-width: 350px; aspect-ratio: 270 / 208; container-type: inline-size; }
+.sources > * { --u: calc(100cqw / 270); position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); line-height: 1; white-space: pre; }
+.sources b { font-size: calc(var(--t) * var(--u)); font-weight: 600; color: var(--c); transform-origin: 0 0; }
+.sources .premier { --c: var(--encre); }
+.sources .second { --c: var(--doux); font-weight: 500; }
+.sources .valeur { --c: var(--un); }
+.sources .double { opacity: 0; }
+.sources small, .sources i { font-size: calc(14 * var(--u)); color: var(--doux); font-style: normal; }
+.sources small { opacity: 0; }
+.sources s { position: absolute; top: 0; opacity: 0; text-decoration: none; }
+.sources .avant { right: 100%; }
+.sources .apres { left: 100%; }
+.sources s::after { content: ''; position: absolute; inset: 52% 0 auto; height: 0.1em; border-radius: 1em; background: var(--deux); transform: rotate(-4deg); transform-origin: 0 50%; }
 .chat { display: grid; gap: 12px; }
 .chat > span { justify-self: start; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: var(--trait); }
 .chat > span + span { justify-self: end; border-radius: 16px 16px 4px; }
@@ -119,6 +132,14 @@ footer { color: var(--doux); padding-block: 24px 48px; }
   .phrase b { animation: dire 8s ease-out infinite both; animation-delay: var(--d); }
   .etapes::after { animation: file 6s ease-in-out infinite; }
   .cases i { animation: allume 6s infinite; animation-delay: var(--d); }
+  .sources { animation: scene 10s linear infinite both; }
+  .sources b { animation: trajet 10s infinite both; animation-delay: var(--d); }
+  .sources .double { animation-name: trajet, double; }
+  .sources s { animation: tombe 10s infinite both; animation-delay: var(--d); }
+  .sources .apres { --r: 14deg; }
+  .sources s::after { animation: barre 10s infinite both; animation-delay: var(--d); }
+  .sources small { animation: quitte 10s infinite both; }
+  .sources i { animation: arrive 10s infinite both; animation-delay: var(--d); }
   .chat > span + span { animation: bulle 6s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite; transform-origin: 100% 100%; }
   .pause *, .pause *::after { animation-play-state: paused !important; }
 }
@@ -135,4 +156,14 @@ footer { color: var(--doux); padding-block: 24px 48px; }
 @keyframes dire { 0% { opacity: 0.65; } 4%, 80% { opacity: 1; } 86%, 100% { opacity: 0.65; } }
 @keyframes file { 0% { transform: scaleX(0); } 55%, 92% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes allume { 0%, 52%, 96%, 100% { background: var(--trait); } 62% { background: var(--un); } 76% { background: var(--deux); } }
+@keyframes scene { 0%, 88%, 100% { opacity: 0; } 4%, 84% { opacity: 1; } }
+@keyframes trajet {
+  0%, 30%, 90.01%, 100% { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))) scale(var(--s)); color: var(--encre); animation-timing-function: cubic-bezier(0.7, 0, 0.12, 1); }
+  45%, 90% { transform: none; color: var(--c); }
+}
+@keyframes double { 0%, 45%, 90.01%, 100% { opacity: 1; } 45.01%, 90% { opacity: 0; } }
+@keyframes barre { 0%, 14%, 90.01%, 100% { transform: rotate(-4deg) scaleX(0); animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); } 18%, 90% { transform: rotate(-4deg); } }
+@keyframes tombe { 0%, 21%, 90.01%, 100% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 28%, 90% { transform: translateY(1.6em) rotate(var(--r, -14deg)); opacity: 0; } }
+@keyframes quitte { 0%, 28%, 90.01%, 100% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 35%, 90% { transform: translateX(-60%); opacity: 0; } }
+@keyframes arrive { 0%, 41%, 90.01%, 100% { transform: translateX(1em); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 48%, 90% { transform: none; opacity: 1; } }
 @keyframes bulle { 0%, 12% { transform: scale(0.3); opacity: 0; } 22%, 94% { transform: none; opacity: 1; } 100% { opacity: 0; } }
