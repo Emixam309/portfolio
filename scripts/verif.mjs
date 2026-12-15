@@ -1,0 +1,77 @@
+// Vérifie le site construit : accessibilité, mobile, clavier, animations, requêtes externes.
+import { AxeBuilder } from '@axe-core/playwright';
+import { ouvrir } from './navigateur.mjs';
+const { url, navigateur, fermer } = await ouvrir();
+let echecs = 0;
+const test = (nom, ok, detail = '') => { if (!ok) echecs++; console.log(`${ok ? 'OK   ' : 'ÉCHEC'} ${nom}${ok ? '' : ` ${detail}`}`); };
+
+const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 900 } });
+const page = await ctx.newPage();
+const externes = [], erreurs = [];
+page.on('request', (r) => { if (!r.url().startsWith(url) && !r.url().startsWith('data:')) externes.push(r.url()); });
+page.on('pageerror', (e) => erreurs.push(e.message));
+page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+await page.goto(url, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1800);
+
+// Lecture des voix : à tout instant du début, les barres levées sont à gauche des barres basses.
+const barres = await page.evaluate(() => {
+  const is = [...document.querySelectorAll('.voix i')];
+  is.forEach((i) => i.getAnimations().forEach((a) => { a.pause(); a.currentTime = 1800; }));
+  return is.map((i) => Number(getComputedStyle(i).opacity) > 0.9);
+});
+const limite = barres.indexOf(false);
+test('voix animées de gauche à droite', limite > 3 && limite < 20 && barres.slice(limite + 1).every((b) => !b), barres.join());
+
+// Clic : l'onde doit éclaircir les points autour du clic, à chaque fois.
+const lumiere = () => page.evaluate(() => {
+  const c = document.querySelector('#fond'), r = c.width / c.clientWidth;
+  const d = c.getContext('2d').getImageData(150 * r, 480 * r, 260 * r, 160 * r).data;
+  let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s;
+});
+let reussis = 0;
+for (let i = 0; i < 4; i++) {
+  await page.waitForTimeout(3400);
+  const avant = await lumiere();
+  await page.mouse.click(280, 560);
+  let pic = 0; // le pic arrive entre 0,2 et 0,6 s selon le relief
+  for (let k = 0; k < 6; k++) { await page.waitForTimeout(100); pic = Math.max(pic, await lumiere()); }
+  if (pic > avant * 1.1) reussis++;
+}
+test('chaque clic lance une onde', reussis === 4, `${reussis}/4`);
+
+await page.click('#pause');
+const a = await page.evaluate(() => document.querySelector('#fond').toDataURL());
+await page.waitForTimeout(400);
+test('le bouton arrête le fond', a === (await page.evaluate(() => document.querySelector('#fond').toDataURL())));
+
+test('aucune requête externe', !externes.length, externes.join());
+test('aucune erreur JavaScript', !erreurs.length, erreurs.join());
+
+for (const largeur of [320, 390, 768, 1280]) {
+  await page.setViewportSize({ width: largeur, height: 800 });
+  const trop = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  test(`pas de débordement à ${largeur} px`, trop <= 0, `${trop} px`);
+}
+
+const calme = await navigateur.newContext({ reducedMotion: 'reduce' });
+for (const palette of ['ambre', 'glace']) {
+  const p = await calme.newPage();
+  await p.goto(url);
+  await p.evaluate((v) => { document.documentElement.dataset.palette = v; }, palette);
+  const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
+  test(`accessibilité axe (${palette})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
+  await p.close();
+}
+const p = await calme.newPage();
+await p.goto(url);
+await p.keyboard.press('Tab');
+test('lien d’évitement au premier Tab', await p.evaluate(() => document.activeElement.className === 'evitement'));
+test('animations coupées sur demande', await p.evaluate(() => document.getAnimations().length === 0));
+
+const sansJs = await (await navigateur.newContext({ javaScriptEnabled: false })).newPage();
+await sansJs.goto(url);
+test('contenu présent sans JavaScript', (await sansJs.locator('h1').textContent()).includes('Maxime Croisier') && (await sansJs.locator('.projet').count()) >= 3);
+
+await fermer();
+process.exit(echecs ? 1 : 0);
