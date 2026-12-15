@@ -1,0 +1,38 @@
+---
+/** Illustration animée d'un projet. Décorative : tout ce qu'elle montre est dit dans le texte. */
+import type { Contenu, Projet } from '../contenu/types';
+import Texte from './Texte.astro';
+interface Props { type: Projet['visuel']; v: Contenu['visuels'] }
+const { type, v } = Astro.props;
+
+const BARRES = 24;
+const PAS = 0.15; // secondes entre deux barres
+const total = v.phrase.reduce((n, p) => n + p.mots.length, 0);
+let lu = 0;
+const phrase = v.phrase.map((p) => {
+  const debut = lu / total;
+  const mots = p.mots.replace(/« /g, '« ').replace(/ ([»!?])/g, '\u00a0$1').split(' ').map((mot) => {
+    const delai = (lu / total) * BARRES * PAS;
+    lu += mot.length + 1;
+    return { mot, delai };
+  });
+  return { qui: p.qui, debut, mots };
+});
+const barres = Array.from({ length: BARRES }, (_, i) => ({
+  h: (0.35 + 0.6 * Math.abs(Math.sin(i * 1.7))).toFixed(2),
+  narrateur: i / BARRES >= (phrase[1]?.debut ?? 1),
+}));
+---
+<div class="visuel" aria-hidden="true">
+  {type === 'voix' && (
+    <p class="phrase">
+      {phrase.map((p) => p.mots.map((m) => <b class={p.qui} style={`--d:${m.delai.toFixed(2)}s`}>{m.mot}</b>))}
+    </p>
+    <div class="voix">{barres.map((b, i) => <i class={b.narrateur ? 'narrateur' : ''} style={`--h:${b.h};--d:${(i * PAS).toFixed(2)}s`} />)}</div>
+  )}
+  {type === 'chaine' && (
+    <div class="etapes">{v.etapes.map((e) => <span>{e}</span>)}</div>
+    <div class="cases">{Array.from({ length: 50 }, (_, i) => <i style={`--d:${((i % 10) + Math.floor(i / 10)) * 45}ms`} />)}</div>
+  )}
+  {type === 'chat' && <div class="chat">{v.chat.map((m) => <span><Texte t={m} /></span>)}</div>}
+</div>

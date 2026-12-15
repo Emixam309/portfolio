@@ -1,0 +1,26 @@
+---
+import type { Contenu, Projet } from '../contenu/types';
+import Texte from './Texte.astro';
+import Visuel from './Visuel.astro';
+interface Props { p: Projet; libelles: Contenu['projets']['libelles']; v: Contenu['visuels'] }
+const { p, libelles, v } = Astro.props;
+---
+<article class="projet apparait" id={p.id} aria-labelledby={`${p.id}-titre`}>
+  <div class="haut">
+    <div class="intro">
+      <h3 id={`${p.id}-titre`}>{p.titre}</h3>
+      <p class="stack">{p.stack}</p>
+      <h4>{libelles.probleme}</h4>
+      <p><Texte t={p.probleme} /></p>
+    </div>
+    <Visuel type={p.visuel} v={v} />
+  </div>
+  <div class="fiche">
+    <div><h4>{libelles.construit}</h4><p><Texte t={p.construit} /></p></div>
+    <div><h4>{libelles.choix}</h4><p><Texte t={p.choix} /></p></div>
+    {p.autrement && <div><h4>{libelles.autrement}</h4><p><Texte t={p.autrement} /></p></div>}
+  </div>
+  {(p.lien || p.noteLien) && (
+    <p class="lien">{p.lien ? <a href={p.lien.url}>{p.lien.texte}</a> : <Texte t={p.noteLien!} />}</p>
+  )}
+</article>

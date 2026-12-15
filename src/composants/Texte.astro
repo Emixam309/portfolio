@@ -1,0 +1,6 @@
+---
+/** Affiche un texte ; chaque passage « [[...]] » devient un TODO visible. */
+interface Props { t: string }
+const morceaux = Astro.props.t.split(/(\[\[.+?\]\])/).filter(Boolean);
+---
+{morceaux.map((m) => (m.startsWith('[[') ? <mark class="todo">TODO : {m.slice(2, -2)}</mark> : m))}

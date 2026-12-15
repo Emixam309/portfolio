@@ -1,0 +1,31 @@
+---
+/** Sélecteur de style, présent uniquement avec « npm run dev ». À supprimer une fois le style choisi. */
+import { palettes } from '../config';
+---
+<aside class="reglages" aria-label="Réglages de style (local uniquement)">
+  <div>{palettes.map((p) => <button type="button" data-regle="palette" data-valeur={p}>{p}</button>)}</div>
+</aside>
+<style>
+  .reglages { position: fixed; z-index: 9; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: calc(100vw - 16px); }
+  div { display: flex; padding: 5px; border-radius: 99px; background: #fff; box-shadow: 0 6px 28px #000a; }
+  button { font: 500 0.9rem var(--police); padding: 8px 14px; border: 0; border-radius: 99px; color: #111; background: none; cursor: pointer; }
+  button[aria-pressed='true'] { color: #fff; background: #111; }
+</style>
+<script>
+  const racine = document.documentElement;
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-regle]');
+  const applique = (regle: string, valeur: string) => {
+    racine.dataset[regle] = valeur;
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(racine.dataset[b.dataset.regle!] === b.dataset.valeur)));
+    window.dispatchEvent(new Event('style-change'));
+  };
+  for (const regle of ['palette']) {
+    const garde = localStorage.getItem(regle);
+    const connu = [...boutons].some((b) => b.dataset.regle === regle && b.dataset.valeur === garde);
+    applique(regle, connu ? garde! : racine.dataset[regle]!);
+  }
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    localStorage.setItem(b.dataset.regle!, b.dataset.valeur!);
+    applique(b.dataset.regle!, b.dataset.valeur!);
+  }));
+</script>

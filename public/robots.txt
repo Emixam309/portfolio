@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://croisier.eu/sitemap-index.xml
