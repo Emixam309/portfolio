@@ -1,6 +1,6 @@
 # Portfolio de Maxime Croisier
 
-Site statique d'une page, construit avec [Astro](https://astro.build). Les choix sont résumés dans [docs/decisions.md](docs/decisions.md).
+Site statique d'une page, construit avec [Astro](https://astro.build).
 
 ## Installation
 
