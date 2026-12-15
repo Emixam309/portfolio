@@ -32,13 +32,3 @@ Pour `npm run fuites`, créer un fichier `.fuites-locales` avec un terme interdi
 ```sh
 docker compose up -d --build      # http://localhost:8088, ou PORT=9000 docker compose up -d --build
 ```
-
-## DNS
-
-| | DNS OVH | DNS Cloudflare |
-|---|---|---|
-| **Pour** | Déjà en place, rien à migrer. Le plus simple avec l'hébergement OVH. | Masque l'IP du serveur, ajoute cache et protection. Utile si le site est auto-hébergé. |
-| **Contre** | En auto-hébergement, l'IP du serveur est publique. | Changement de serveurs DNS, un intermédiaire de plus. |
-| **À faire** | Hébergement OVH : enregistrements `A` et `www` vers l'hébergement. Auto-hébergement : `A` vers l'IP publique, ou DynHost si elle change. | Ajouter le domaine, **recopier tous les enregistrements, surtout `MX` et `TXT` (e-mail)**, puis remplacer les serveurs DNS chez OVH. Créer un `A` « proxifié » et choisir le mode SSL *Full (strict)*. |
-
-**Conseil :** garder le DNS OVH tant que le site est chez OVH, passer à Cloudflare s'il est auto-hébergé.
