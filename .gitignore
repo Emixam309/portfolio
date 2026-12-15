@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+# Termes privés à ne jamais publier (lus par « npm run fuites »)
+.fuites-locales
