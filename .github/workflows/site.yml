@@ -1,0 +1,48 @@
+name: Site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run fuites
+      - run: npm run verif
+      - uses: actions/upload-artifact@v7
+        with: { name: dist, path: dist, include-hidden-files: true }
+
+  # Actif seulement quand la variable de dépôt OVH_DEPLOY vaut « true ».
+  ovh:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.OVH_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/todo.mjs --strict
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Envoi en SFTP
+        env:
+          HOTE: ${{ secrets.OVH_HOST }}
+          UTILISATEUR: ${{ secrets.OVH_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.OVH_PASSWORD }}
+          CLE_HOTE: ${{ secrets.OVH_HOST_KEY }}
+        run: |
+          mkdir -p ~/.ssh && echo "$CLE_HOTE" > ~/.ssh/known_hosts
+          lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "set cmd:fail-exit yes; set sftp:auto-confirm no; mirror -R --delete --verbose dist/ www/; bye"
