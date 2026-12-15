@@ -21,7 +21,7 @@ export interface Contenu {
   meta: { titre: string; description: string };
   nom: string;
   accroche: string;
-  disponibilite: string;
+  lieux: string;
   nav: { projets: string; parcours: string; competences: string; contact: string };
   actions: { cv: string; email: string; copier: string; copie: string; echec: string; pause: string; reprendre: string; contenu: string };
   apropos: { titre: string; texte: string };

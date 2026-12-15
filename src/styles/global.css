@@ -45,7 +45,7 @@ h1 { font-size: clamp(2.9rem, 9vw, 7rem); line-height: 1.02; letter-spacing: -0.
 h1 .mot { display: inline-block; white-space: nowrap; margin-right: 0.22em; }
 h1 i { display: inline-block; font-style: normal; }
 .accroche { font-size: 1.45rem; margin-top: 20px; }
-.dispo { color: var(--doux); margin-top: 6px; }
+.lieux { color: var(--doux); margin-top: 6px; }
 .liens { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
 .bouton { background: var(--un); color: var(--sombre); font-weight: 600; text-decoration: none; border-radius: 8px; padding: 13px 22px; }
 .bouton:hover { color: var(--sombre); background: color-mix(in srgb, var(--un) 85%, #fff); }

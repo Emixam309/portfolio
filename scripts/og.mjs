@@ -5,7 +5,7 @@ const page = await navigateur.newPage({ viewport: { width: 1200, height: 630 }, 
 for (const [chemin, image] of [['', 'og.png'], ['en/', 'og-en.png']]) {
   await page.goto(url + chemin);
   await page.evaluate(() => document.fonts.ready);
-  await page.addStyleTag({ content: '.barre,.presentation .liens,.dispo{display:none!important}.entete{min-height:630px!important}' });
+  await page.addStyleTag({ content: '.barre,.presentation .liens,.lieux{display:none!important}.entete{min-height:630px!important}' });
   await page.waitForTimeout(300);
   await page.screenshot({ path: `public/${image}` });
   console.log(`public/${image} créé.`);

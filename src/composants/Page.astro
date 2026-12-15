@@ -74,7 +74,7 @@ const fiche = {
           <span aria-hidden="true">{lettres.map((mot) => <span class="mot">{mot.map(({ l, i }) => <i style={`--i:${i}`}>{l}</i>)}</span>)}</span>
         </h1>
         <p class="accroche">{c.accroche}</p>
-        <p class="dispo">{c.disponibilite}</p>
+        <p class="lieux">{c.lieux}</p>
         <div class="liens">
           {site.cv && <a class="bouton" href={site.cv} download>{c.actions.cv}</a>}
           {!site.cv && import.meta.env.DEV && <Texte t="[[CV en PDF à ajouter]]" />}

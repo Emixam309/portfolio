@@ -8,11 +8,11 @@ export const fr: Contenu = {
   meta: {
     titre: 'Maxime Croisier, développeur logiciel et IA agentique',
     description:
-      'Développeur TypeScript, NestJS, GraphQL et React, spécialisé dans le développement assisté par agents IA. Disponible en janvier 2027, Lille, Calais, Boulogne-sur-Mer ou télétravail.',
+      'Développeur TypeScript, NestJS, GraphQL et React, spécialisé dans le développement assisté par agents IA. Lille, Calais, Boulogne-sur-Mer ou télétravail.',
   },
   nom: 'Maxime Croisier',
   accroche: 'Développeur logiciel · IA\u00a0agentique',
-  disponibilite: 'Disponible en janvier 2027. Lille, Calais, Boulogne-sur-Mer ou télétravail.',
+  lieux: 'Lille, Calais, Boulogne-sur-Mer ou télétravail.',
   nav: { projets: 'Projets', parcours: 'Parcours', competences: 'Compétences', contact: 'Contact' },
   actions: {
     cv: 'Télécharger mon CV (PDF)',
