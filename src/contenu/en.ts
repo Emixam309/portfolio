@@ -20,8 +20,6 @@ export const en: Contenu = {
     copier: 'Copy address',
     copie: 'Address copied',
     echec: 'Could not copy',
-    pause: 'Stop animations',
-    reprendre: 'Resume animations',
     contenu: 'Skip to content',
   },
   apropos: {

@@ -37,9 +37,7 @@ button:hover { border-color: var(--un); }
 #fond { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, #0005 25%, #000 65%); mask-image: linear-gradient(90deg, #0005 25%, #000 65%); }
 .barre { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 18px; font-size: 1rem; }
 .barre nav { display: flex; flex-wrap: wrap; gap: 2px 22px; }
-.outils { display: flex; align-items: center; gap: 20px; }
 .barre a { text-decoration: none; padding-block: 6px; }
-.barre button { flex: none; font-size: 0.92rem; padding: 7px 13px; }
 .presentation { position: relative; margin-block: auto; padding-block: 40px 90px; }
 h1 { font-size: clamp(2.9rem, 9vw, 7rem); line-height: 1.02; letter-spacing: -0.035em; }
 h1 .mot { display: inline-block; white-space: nowrap; margin-right: 0.22em; }
@@ -119,12 +117,12 @@ footer { color: var(--doux); padding-block: 24px 48px; }
   .lien { padding: 0 22px 26px; }
   #fond { -webkit-mask-image: linear-gradient(#0005 62%, #000 82%); mask-image: linear-gradient(#0005 62%, #000 82%); }
   .presentation { padding-bottom: 190px; }
-  .barre { flex-wrap: wrap; }
-  .barre nav { gap: 2px 18px; }
+  .barre { flex-wrap: wrap; gap: 2px 18px; font-size: 0.96rem; }
+  .barre nav { gap: 2px 14px; }
   .accroche { font-size: 1.28rem; }
 }
 
-/* Animations : seulement si le visiteur ne les a pas refusées, et toutes se mettent en pause */
+/* Animations : seulement si le visiteur ne les a pas refusées */
 @media (prefers-reduced-motion: no-preference) {
   h1 i { animation: lettre 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms); }
   .vu { animation: entre 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -141,7 +139,6 @@ footer { color: var(--doux); padding-block: 24px 48px; }
   .sources small { animation: quitte 10s infinite both; }
   .sources i { animation: arrive 10s infinite both; animation-delay: var(--d); }
   .chat > span + span { animation: bulle 6s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite; transform-origin: 100% 100%; }
-  .pause *, .pause *::after { animation-play-state: paused !important; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @keyframes lettre { from { transform: translateY(0.35em) rotate(4deg); opacity: 0.3; } }

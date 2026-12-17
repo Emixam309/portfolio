@@ -1,19 +1,6 @@
 import { creerFond } from './fond';
 
-const racine = document.documentElement;
-const fond = creerFond(document.querySelector<HTMLCanvasElement>('#fond')!);
-const reduit = matchMedia('(prefers-reduced-motion: reduce)');
-
-// Bouton de pause : inutile si le visiteur a déjà refusé les animations.
-const pause = document.querySelector<HTMLButtonElement>('#pause')!;
-const majPause = () => { pause.hidden = reduit.matches; };
-majPause();
-reduit.addEventListener('change', majPause);
-pause.addEventListener('click', () => {
-  const arret = racine.classList.toggle('pause');
-  pause.textContent = arret ? pause.dataset.reprendre! : pause.dataset.pause!;
-  fond.pause(arret);
-});
+creerFond(document.querySelector<HTMLCanvasElement>('#fond')!);
 
 // Copie de l'adresse
 const copier = document.querySelector<HTMLButtonElement>('#copier')!;

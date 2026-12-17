@@ -20,8 +20,6 @@ export const fr: Contenu = {
     copier: 'Copier l’adresse',
     copie: 'Adresse copiée',
     echec: 'Copie impossible',
-    pause: 'Arrêter les animations',
-    reprendre: 'Relancer les animations',
     contenu: 'Aller au contenu',
   },
   apropos: {

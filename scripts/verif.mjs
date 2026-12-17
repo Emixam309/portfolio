@@ -40,10 +40,10 @@ for (let i = 0; i < 4; i++) {
 }
 test('chaque clic lance une onde', reussis === 4, `${reussis}/4`);
 
-await page.click('#pause');
-const a = await page.evaluate(() => document.querySelector('#fond').toDataURL());
-await page.waitForTimeout(400);
-test('le bouton arrête le fond', a === (await page.evaluate(() => document.querySelector('#fond').toDataURL())));
+// Défilement : chaque bloc doit finir entièrement visible.
+for (const bloc of await page.locator('.apparait').all()) await bloc.scrollIntoViewIfNeeded();
+await page.waitForTimeout(1200);
+test('blocs visibles après défilement', await page.evaluate(() => [...document.querySelectorAll('.apparait')].every((e) => getComputedStyle(e).opacity === '1')));
 
 test('aucune requête externe', !externes.length, externes.join());
 test('aucune erreur JavaScript', !erreurs.length, erreurs.join());

@@ -63,10 +63,7 @@ const fiche = {
           <a href="#competences">{c.nav.competences}</a>
           <a href="#contact">{c.nav.contact}</a>
         </nav>
-        <div class="outils">
-          <a href={c.autreLangue.chemin} lang={c.autreLangue.code} hreflang={c.autreLangue.code}>{c.autreLangue.nom}</a>
-          <button id="pause" type="button" hidden data-pause={c.actions.pause} data-reprendre={c.actions.reprendre}>{c.actions.pause}</button>
-        </div>
+        <a href={c.autreLangue.chemin} lang={c.autreLangue.code} hreflang={c.autreLangue.code}>{c.autreLangue.nom}</a>
       </div>
       <div class="cadre presentation">
         <h1>

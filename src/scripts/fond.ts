@@ -11,9 +11,8 @@ export function creerFond(canvas: HTMLCanvasElement) {
   let ondes: Onde[] = [];
   let image = 0;
   let visible = true;
-  let pause = false;
   let prochaine = 1500;
-  let horloge = 0; // temps de l'animation, figé pendant une pause
+  let horloge = 0; // temps de l'animation, figé quand rien n'est animé
   let precedent = 0;
   let un = [255, 181, 69];
   let deux = [156, 196, 255];
@@ -55,7 +54,7 @@ export function creerFond(canvas: HTMLCanvasElement) {
     }
   };
 
-  const anime = () => visible && !pause && !reduit.matches && !document.hidden;
+  const anime = () => visible && !reduit.matches && !document.hidden;
 
   const dessine = (maintenant: number) => {
     if (anime()) horloge += min(50, max(0, maintenant - precedent));
@@ -110,6 +109,4 @@ export function creerFond(canvas: HTMLCanvasElement) {
   reduit.addEventListener('change', relance);
   addEventListener('style-change', couleurs);
   couleurs();
-
-  return { pause(valeur: boolean) { pause = valeur; relance(); } };
 }

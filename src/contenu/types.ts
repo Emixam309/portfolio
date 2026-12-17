@@ -26,7 +26,7 @@ export interface Contenu {
   accroche: string;
   lieux: string;
   nav: { projets: string; parcours: string; competences: string; contact: string };
-  actions: { cv: string; email: string; copier: string; copie: string; echec: string; pause: string; reprendre: string; contenu: string };
+  actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string };
   apropos: { titre: string; texte: string };
   projets: { titre: string; libelles: { probleme: string; construit: string; choix: string; autrement: string }; liste: Projet[] };
   parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; texte: string }[] };
