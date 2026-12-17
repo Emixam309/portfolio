@@ -164,3 +164,25 @@ footer { color: var(--doux); padding-block: 24px 48px; }
 @keyframes quitte { 0%, 28%, 90.01%, 100% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 35%, 90% { transform: translateX(-60%); opacity: 0; } }
 @keyframes arrive { 0%, 41%, 90.01%, 100% { transform: translateX(1em); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 48%, 90% { transform: none; opacity: 1; } }
 @keyframes bulle { 0%, 12% { transform: scale(0.3); opacity: 0; } 22%, 94% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+/* Impression : encre foncée sur papier blanc, sans décor */
+@media print {
+  :root { color-scheme: light; --encre: #16130f; --sombre: #fff; --un: #8a4f00; --deux: #a33425; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  *, *::before, *::after { animation: none !important; }
+  #fond, .barre, .visuel, .evitement, #copier { display: none; }
+  .entete { min-height: 0; }
+  .presentation { padding-block: 0 8px; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 17pt; margin-bottom: 12px; }
+  .projet h3 { font-size: 14pt; }
+  .mail { font-size: 14pt; }
+  section { padding-block: 14px; }
+  .haut { grid-template-columns: 1fr; }
+  .intro, .fiche { padding: 14px 18px; }
+  .fiche { grid-auto-flow: row; gap: 10px; }
+  .lien { padding: 0 18px 14px; }
+  .lignes > * { padding-block: 10px; }
+  .projet, .lignes > * { break-inside: avoid; }
+  h2 { break-after: avoid; }
+}
