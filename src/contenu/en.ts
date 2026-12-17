@@ -42,7 +42,7 @@ export const en: Contenu = {
         stack: 'Python, Claude agents, local speech synthesis on GPU, Docker',
         visuel: 'voix',
         probleme:
-          'I like lively audiobooks, performed rather than simply read. The idea came to me while listening to an English version of Harry Potter played by a full cast. I wanted the same thing from a plain EPUB.',
+          'I love audiobooks that are acted out, not simply read. The idea came to me while listening to an English version of Harry Potter played by a full cast. I wanted the same thing from a plain EPUB.',
         construit:
           'A pipeline where agents analyse the novel: they summarise the story and work out who is speaking and with what emotion. A script checks that the annotated text matches the original, then the voices are generated locally.',
         choix:
@@ -72,7 +72,7 @@ export const en: Contenu = {
         probleme:
           'It all started with Jellyfin: I wanted my own media server. I then began hosting my projects on it, and needed a simple way to test and deploy them.',
         construit:
-          'Around fifty containers, a Git forge with its own CI, single sign-on and a custom-built reverse proxy. One commit runs the tests, builds the image and updates the application.',
+          'Around fifty containers, a Git forge with its own CI, single sign-on and a custom build of Caddy as reverse proxy. One commit runs the tests, builds the image and updates the application.',
         choix:
           'Two levels of exposure: public services go through several filters, the others stay on the local network. Leaving a service open to the whole world for no reason is a needless risk.',
         autrement:
@@ -126,7 +126,7 @@ export const en: Contenu = {
       { nom: 'Self-hosting', valeurs: 'Unraid, Caddy, Authentik, Gitea, CrowdSec' },
     ],
   },
-  contact: { titre: 'Contact', texte: 'A job, a question? Write to me.' },
+  contact: { titre: 'Contact', texte: 'Hiring, or just have a question? Get in touch.' },
   visuels: {
     phrase: [
       { mots: '“One more chapter!”', qui: 'personnage' },
@@ -141,6 +141,6 @@ export const en: Contenu = {
       champs: ['Genre', 'Volume', 'Languages'],
     },
     etapes: ['Commit', 'Tests', 'Image', 'Live'],
-    chat: ['/oracle Will it compile?', 'I am positive: Yes!'],
+    chat: ['/oracle Will it compile?', 'Absolutely: yes!'],
   },
 };
