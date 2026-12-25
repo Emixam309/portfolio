@@ -10,16 +10,18 @@ const { p, libelles, v } = Astro.props;
     <div class="intro">
       <h3 id={`${p.id}-titre`}>{p.titre}</h3>
       <p class="stack">{p.stack}</p>
-      <h4>{libelles.probleme}</h4>
-      <p><Texte t={p.probleme} /></p>
+      {p.resume && <p class="resume"><Texte t={p.resume} /></p>}
+      {p.probleme && <><h4>{libelles.probleme}</h4><p><Texte t={p.probleme} /></p></>}
     </div>
     <Visuel type={p.visuel} v={v} />
   </div>
-  <div class="fiche">
-    <div class="apparait"><h4>{libelles.construit}</h4><p><Texte t={p.construit} /></p></div>
-    <div class="apparait"><h4>{libelles.choix}</h4><p><Texte t={p.choix} /></p></div>
-    {p.autrement && <div class="apparait"><h4>{libelles.autrement}</h4><p><Texte t={p.autrement} /></p></div>}
-  </div>
+  {p.construit && p.choix && (
+    <div class="fiche">
+      <div class="apparait"><h4>{libelles.construit}</h4><p><Texte t={p.construit} /></p></div>
+      <div class="apparait"><h4>{libelles.choix}</h4><p><Texte t={p.choix} /></p></div>
+      {p.autrement && <div class="apparait"><h4>{libelles.autrement}</h4><p><Texte t={p.autrement} /></p></div>}
+    </div>
+  )}
   {(p.lien || p.noteLien) && (
     <p class="lien">{p.lien ? <a href={p.lien.url}>{p.lien.texte}</a> : <Texte t={p.noteLien!} />}</p>
   )}

@@ -1,11 +1,13 @@
 /** Structure d'une langue. Un passage « [[...]] » s'affiche comme un TODO visible. */
+/** Un projet est soit détaillé (problème, construction, choix), soit court (résumé seul). */
 export interface Projet {
   id: string;
   titre: string;
   stack: string;
-  probleme: string;
-  construit: string;
-  choix: string;
+  resume?: string;
+  probleme?: string;
+  construit?: string;
+  choix?: string;
   autrement?: string;
   visuel: 'voix' | 'sources' | 'chaine' | 'chat';
   lien?: { texte: string; url: string };
@@ -24,12 +26,13 @@ export interface Contenu {
   meta: { titre: string; description: string };
   nom: string;
   accroche: string;
-  lieux: string;
+  technos: string;
+  recherche: string;
   nav: { projets: string; parcours: string; competences: string; contact: string };
   actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string };
   apropos: { titre: string; texte: string };
   projets: { titre: string; libelles: { probleme: string; construit: string; choix: string; autrement: string }; liste: Projet[] };
-  parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; texte: string }[] };
+  parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; stack?: string; texte: string }[] };
   competences: { titre: string; liste: { nom: string; valeurs: string }[] };
   contact: { titre: string; texte: string };
   visuels: { phrase: { mots: string; qui: 'personnage' | 'narrateur' }[]; sources: { sites: { titre: string; genre: Brut; autreGenre?: string; tome: Brut; langue: Brut }[]; principal: number; champs: string[] }; etapes: string[]; chat: string[] };

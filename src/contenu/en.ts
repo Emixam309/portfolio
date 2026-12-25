@@ -12,7 +12,8 @@ export const en: Contenu = {
   },
   nom: 'Maxime Croisier',
   accroche: 'Software developer · Agentic\u00a0AI',
-  lieux: 'Lille, Calais, Boulogne-sur-Mer (France) or remote.',
+  technos: 'TypeScript, NestJS, GraphQL, React',
+  recherche: 'Looking for a developer role in Lille, Calais or Boulogne-sur-Mer (France), or remote.',
   nav: { projets: 'Projects', parcours: 'Experience', competences: 'Skills', contact: 'Contact' },
   actions: {
     cv: 'Download my CV (PDF, in French)',
@@ -25,7 +26,7 @@ export const en: Contenu = {
   apropos: {
     titre: 'About',
     texte:
-      'I build web applications, from the back end to the interface. After a three-year apprenticeship and a one-year contract on a SaaS platform, I am looking for a team that uses AI. I work with agents to design, code, test and document. At home, I host my own services and deployment pipeline.',
+      'I build web applications, from the back end to the interface. I am looking for a team that uses AI: I work with agents to design, code, test and document. At home, I host my own services and deployment pipeline.',
   },
   projets: {
     titre: 'Projects',
@@ -69,26 +70,16 @@ export const en: Contenu = {
         titre: 'My homelab, from commit to deployment',
         stack: 'Unraid, Docker Compose, Gitea Actions, Caddy, Authentik, CrowdSec',
         visuel: 'chaine',
-        probleme:
-          'It all started with Jellyfin: I wanted my own media server. I then began hosting my projects on it, and needed a simple way to test and deploy them.',
-        construit:
-          'Around fifty containers, a Git forge with its own CI, single sign-on and a custom build of Caddy as reverse proxy. One commit runs the tests, builds the image and updates the application.',
-        choix:
-          'Two levels of exposure: public services go through several filters, the others stay on the local network. Leaving a service open to the whole world for no reason is a needless risk.',
-        autrement:
-          'Secure things sooner. For a long time I left services open that I could have protected much earlier.',
+        resume:
+          'It started with Jellyfin. My server now hosts around fifty containers, a Git forge with its own CI and single sign-on. One commit runs the tests, builds the image and updates the application. Public services go through several filters, the others stay on the local network.',
       },
       {
         id: 'bot-discord',
         titre: 'Tavern Braves, a Discord bot',
         stack: 'TypeScript, discord.js, Redis, Ollama, Vitest, Docker',
         visuel: 'chat',
-        probleme:
-          'A bot for my friends’ Discord server, started in 2021. In 2026 it became my testing ground for getting an LLM to take part in a group conversation.',
-        construit:
-          'Automatic replies, an oracle, videos and a feedback form. Then an experimental AI module that followed the conversation, waited for everyone to finish typing and kept a memory in Redis. Admin commands made it possible to view, correct or erase that memory.',
-        choix:
-          'The model ran locally with Ollama, behind an OpenAI-compatible API, so switching models only meant changing a setting. Because it sometimes made up lines for other people, a tested filter cut them before sending.',
+        resume:
+          'A bot for my friends’ Discord server, started in 2021. In 2026 I used it to test a local LLM in a group conversation: it waited for everyone to finish typing and kept a memory in Redis. Because it sometimes made up lines for other people, a tested filter cut them before sending.',
       },
     ],
   },
@@ -99,14 +90,17 @@ export const en: Contenu = {
         dates: 'Jan 2026 – Jan 2027',
         titre: 'Developer, fixed-term contract',
         organisme: { nom: 'ISKERA', url: 'https://iskera.com/' },
+        stack: 'TypeScript, NestJS, GraphQL, MongoDB, Redis, React',
         texte:
-          'SaaS platform for governance, risk and compliance. End-to-end electronic signature, audit logs, notifications in 6 languages. Development assisted by AI agents, from design to documentation.',
+          'On a SaaS platform for governance, risk and compliance, I integrated DocuSign end to end, created audit logs and localised notifications in 6 languages. I work with AI agents, from design to documentation.',
       },
       {
         dates: 'Oct 2022 – Aug 2025',
         titre: 'Apprentice developer',
         organisme: { nom: 'Pocket Result', url: 'https://pocketresult.com/' },
-        texte: 'Application for managing projects and construction works, dashboards, PDF, Word and Excel exports.',
+        stack: 'React, Redux, TypeScript, NestJS, GraphQL, MongoDB',
+        texte:
+          'I started on the React front end, then moved into the NestJS back end. Main focus: an application for managing projects and construction works, with scheduling, documents, access rights, a map and a Gantt chart. I also contributed to the PDF, Word and Excel exports.',
       },
       {
         dates: '2023 – 2025',

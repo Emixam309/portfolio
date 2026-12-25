@@ -12,7 +12,8 @@ export const fr: Contenu = {
   },
   nom: 'Maxime Croisier',
   accroche: 'Développeur logiciel · IA\u00a0agentique',
-  lieux: 'Lille, Calais, Boulogne-sur-Mer ou télétravail.',
+  technos: 'TypeScript, NestJS, GraphQL, React',
+  recherche: 'Je cherche un poste de développeur à Lille, Calais, Boulogne-sur-Mer ou en télétravail.',
   nav: { projets: 'Projets', parcours: 'Parcours', competences: 'Compétences', contact: 'Contact' },
   actions: {
     cv: 'Télécharger mon CV (PDF)',
@@ -25,7 +26,7 @@ export const fr: Contenu = {
   apropos: {
     titre: 'À propos',
     texte:
-      'Je développe des applications web, du back-end à l’interface. Après trois ans d’alternance et un an de CDD sur une plateforme SaaS, je cherche une équipe qui utilise l’IA. Je travaille avec des agents pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
+      'Je développe des applications web, du back-end à l’interface. Je cherche une équipe qui utilise l’IA : je travaille avec des agents pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
   },
   projets: {
     titre: 'Projets',
@@ -69,26 +70,16 @@ export const fr: Contenu = {
         titre: 'Mon homelab, du commit au déploiement',
         stack: 'Unraid, Docker Compose, Gitea Actions, Caddy, Authentik, CrowdSec',
         visuel: 'chaine',
-        probleme:
-          'Tout a commencé avec Jellyfin : je voulais mon propre serveur multimédia. J’y ai ensuite hébergé mes projets, et il me fallait un moyen simple de les tester et de les déployer.',
-        construit:
-          'Une cinquantaine de conteneurs, une forge Git avec sa CI, une authentification unique et un reverse proxy compilé sur mesure. Un commit lance les tests, construit l’image et met l’application à jour.',
-        choix:
-          'Deux niveaux d’exposition : les services publics passent par plusieurs filtres, les autres restent sur le réseau local. Laisser un service ouvert au monde entier sans raison est un risque inutile.',
-        autrement:
-          'Sécuriser plus tôt. J’ai longtemps laissé ouverts des services que j’aurais pu protéger bien avant.',
+        resume:
+          'Parti de Jellyfin, mon serveur héberge aujourd’hui une cinquantaine de conteneurs, une forge Git avec sa CI et une authentification unique. Un commit lance les tests, construit l’image et met l’application à jour. Les services publics passent par plusieurs filtres, les autres restent sur le réseau local.',
       },
       {
         id: 'bot-discord',
         titre: 'Tavern Braves, un bot Discord',
         stack: 'TypeScript, discord.js, Redis, Ollama, Vitest, Docker',
         visuel: 'chat',
-        probleme:
-          'Un bot pour le serveur Discord de mes amis, commencé en 2021. En 2026, il m’a servi de terrain d’essai : faire participer un LLM à une discussion à plusieurs.',
-        construit:
-          'Des réponses automatiques, un oracle, des vidéos et un recueil d’avis. Puis un module IA expérimental qui suivait la discussion, attendait que chacun ait fini d’écrire et gardait une mémoire dans Redis. Des commandes d’administration permettaient de la consulter, de la corriger ou de l’effacer.',
-        choix:
-          'Le modèle tournait en local avec Ollama, derrière une API compatible OpenAI : en changer revenait à modifier un réglage. Comme il inventait parfois des répliques à la place des autres, un filtre testé les coupait avant l’envoi.',
+        resume:
+          'Un bot pour le serveur Discord de mes amis, commencé en 2021. En 2026, j’y ai testé un LLM local dans une discussion à plusieurs : il attendait que chacun ait fini d’écrire et gardait une mémoire dans Redis. Comme il inventait parfois des répliques à la place des autres, un filtre testé les coupait avant l’envoi.',
       },
     ],
   },
@@ -99,14 +90,17 @@ export const fr: Contenu = {
         dates: 'Janv. 2026 – janv. 2027',
         titre: 'Développeur en CDD',
         organisme: { nom: 'ISKERA', url: 'https://iskera.com/' },
+        stack: 'TypeScript, NestJS, GraphQL, MongoDB, Redis, React',
         texte:
-          'Plateforme SaaS de gouvernance, risques et conformité. Signature électronique de bout en bout, journaux d’audit, notifications en 6 langues. Développement assisté par agents IA, de la conception à la documentation.',
+          'Sur une plateforme SaaS de gouvernance, risques et conformité, j’ai intégré DocuSign de bout en bout, créé des journaux d’audit et rendu les notifications disponibles en 6 langues. Je développe avec des agents IA, de la conception à la documentation.',
       },
       {
         dates: 'Oct. 2022 – août 2025',
         titre: 'Développeur en alternance',
         organisme: { nom: 'Pocket Result', url: 'https://pocketresult.com/' },
-        texte: 'Application de gestion d’affaires et de travaux, tableaux de bord, exports PDF, Word et Excel.',
+        stack: 'React, Redux, TypeScript, NestJS, GraphQL, MongoDB',
+        texte:
+          'J’ai commencé par le front-end React, puis élargi au back-end NestJS. Principal sujet : une application de gestion d’affaires et de travaux, avec planning, documents, droits d’accès, carte et diagramme de Gantt. J’ai aussi contribué aux exports PDF, Word et Excel.',
       },
       {
         dates: '2023 – 2025',

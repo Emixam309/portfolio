@@ -58,8 +58,8 @@ const fiche = {
       <canvas id="fond" aria-hidden="true"></canvas>
       <div class="cadre barre">
         <nav aria-label="Sections">
-          <a href="#projets">{c.nav.projets}</a>
           <a href="#parcours">{c.nav.parcours}</a>
+          <a href="#projets">{c.nav.projets}</a>
           <a href="#competences">{c.nav.competences}</a>
           <a href="#contact">{c.nav.contact}</a>
         </nav>
@@ -71,7 +71,8 @@ const fiche = {
           <span aria-hidden="true">{lettres.map((mot) => <span class="mot">{mot.map(({ l, i }) => <i style={`--i:${i}`}>{l}</i>)}</span>)}</span>
         </h1>
         <p class="accroche">{c.accroche}</p>
-        <p class="lieux">{c.lieux}</p>
+        <p class="technos">{c.technos}</p>
+        <p class="recherche">{c.recherche}</p>
         <div class="liens">
           {site.cv && <a class="bouton" href={site.cv} download>{c.actions.cv}</a>}
           {!site.cv && import.meta.env.DEV && <Texte t="[[CV en PDF à ajouter]]" />}
@@ -88,18 +89,18 @@ const fiche = {
         <p class="apropos apparait">{c.apropos.texte}</p>
       </section>
 
-      <section id="projets" aria-labelledby="t-projets">
-        <h2 class="apparait" id="t-projets">{c.projets.titre}</h2>
-        {c.projets.liste.map((p) => <Projet p={p} libelles={c.projets.libelles} v={c.visuels} />)}
-      </section>
-
       <section id="parcours" aria-labelledby="t-parcours">
         <h2 class="apparait" id="t-parcours">{c.parcours.titre}</h2>
         <ol class="lignes">
           {c.parcours.liste.map((e) => (
-            <li class="apparait"><span class="dates">{e.dates}</span><div><h3>{e.titre}, <a href={e.organisme.url}>{e.organisme.nom}</a></h3><p>{e.texte}</p></div></li>
+            <li class="apparait"><span class="dates">{e.dates}</span><div><h3>{e.titre}, <a href={e.organisme.url}>{e.organisme.nom}</a></h3>{e.stack && <p class="stack">{e.stack}</p>}<p>{e.texte}</p></div></li>
           ))}
         </ol>
+      </section>
+
+      <section id="projets" aria-labelledby="t-projets">
+        <h2 class="apparait" id="t-projets">{c.projets.titre}</h2>
+        {c.projets.liste.map((p) => <Projet p={p} libelles={c.projets.libelles} v={c.visuels} />)}
       </section>
 
       <section id="competences" aria-labelledby="t-competences">
