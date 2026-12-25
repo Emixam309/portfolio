@@ -125,11 +125,12 @@ footer { color: var(--doux); padding-block: 24px 48px; }
 /* Animations : seulement si le visiteur ne les a pas refusées */
 @media (prefers-reduced-motion: no-preference) {
   h1 i { animation: lettre 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms); }
-  .vu { animation: entre 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .cache { opacity: 0; }
+  .vu { animation: entre 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--retard) both; }
   .voix i { animation: lire 8s ease-out infinite both; animation-delay: var(--d); }
   .phrase b { animation: dire 8s ease-out infinite both; animation-delay: var(--d); }
   .etapes::after { animation: file 6s ease-in-out infinite; }
-  .cases i { animation: allume 6s infinite; animation-delay: var(--d); }
+  .cases i { animation: allume 6s infinite both; animation-delay: var(--d); }
   .sources { animation: scene 10s linear infinite both; }
   .sources b { animation: trajet 10s infinite both; animation-delay: var(--d); }
   .sources .double { animation-name: trajet, double; }
@@ -139,10 +140,11 @@ footer { color: var(--doux); padding-block: 24px 48px; }
   .sources small { animation: quitte 10s infinite both; }
   .sources i { animation: arrive 10s infinite both; animation-delay: var(--d); }
   .chat > span + span { animation: bulle 6s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite; transform-origin: 100% 100%; }
+  .attente *, .attente *::after { animation-play-state: paused !important; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @keyframes lettre { from { transform: translateY(0.35em) rotate(4deg); opacity: 0.3; } }
-@keyframes entre { from { transform: translateY(40px); opacity: 0.3; } }
+@keyframes entre { from { transform: translateY(32px); opacity: 0; } }
 @keyframes lire {
   0% { transform: scaleY(0.1); opacity: 0.35; }
   4% { transform: scaleY(calc(var(--h) * 1.1)); opacity: 1; }
@@ -170,6 +172,7 @@ footer { color: var(--doux); padding-block: 24px 48px; }
   :root { color-scheme: light; --encre: #16130f; --sombre: #fff; --un: #8a4f00; --deux: #a33425; }
   body { font-size: 10.5pt; line-height: 1.45; }
   *, *::before, *::after { animation: none !important; }
+  .cache { opacity: 1; }
   #fond, .barre, .visuel, .evitement, #copier { display: none; }
   .entete { min-height: 0; }
   .presentation { padding-block: 0 8px; }

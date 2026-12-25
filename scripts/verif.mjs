@@ -40,10 +40,25 @@ for (let i = 0; i < 4; i++) {
 }
 test('chaque clic lance une onde', reussis === 4, `${reussis}/4`);
 
-// Défilement : chaque bloc doit finir entièrement visible.
-for (const bloc of await page.locator('.apparait').all()) await bloc.scrollIntoViewIfNeeded();
+// Visuels : arrêtés hors de l'écran, lus à l'écran, arrêtés de nouveau après.
+const joue = () => page.evaluate(() => document.querySelector('.sources').getAnimations()[0].playState);
+const etats = [await joue()];
+await page.locator('.sources').scrollIntoViewIfNeeded();
 await page.waitForTimeout(1200);
-test('blocs visibles après défilement', await page.evaluate(() => [...document.querySelectorAll('.apparait')].every((e) => getComputedStyle(e).opacity === '1')));
+etats.push(await joue());
+await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+await page.waitForTimeout(300);
+etats.push(await joue());
+test('visuels animés seulement à l’écran', etats.join() === 'paused,running,paused', etats.join());
+
+// Apparition : cachés au départ, entièrement visibles après défilement.
+await page.reload({ waitUntil: 'networkidle' });
+const caches = await page.locator('.cache').count();
+const bas = await page.evaluate(() => document.body.scrollHeight);
+for (let y = 0; y <= bas; y += 400) { await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(60); }
+await page.waitForTimeout(1800);
+const restants = await page.evaluate(() => [...document.querySelectorAll('.apparait')].filter((e) => getComputedStyle(e).opacity !== '1').length);
+test('blocs cachés puis tous visibles après défilement', caches > 10 && !restants, `${caches} cachés, ${restants} encore invisibles`);
 
 test('aucune requête externe', !externes.length, externes.join());
 test('aucune erreur JavaScript', !erreurs.length, erreurs.join());

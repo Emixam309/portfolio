@@ -84,17 +84,17 @@ const fiche = {
 
     <main class="cadre" id="contenu" tabindex="-1">
       <section aria-labelledby="t-apropos">
-        <h2 id="t-apropos">{c.apropos.titre}</h2>
-        <p class="apropos">{c.apropos.texte}</p>
+        <h2 class="apparait" id="t-apropos">{c.apropos.titre}</h2>
+        <p class="apropos apparait">{c.apropos.texte}</p>
       </section>
 
       <section id="projets" aria-labelledby="t-projets">
-        <h2 id="t-projets">{c.projets.titre}</h2>
+        <h2 class="apparait" id="t-projets">{c.projets.titre}</h2>
         {c.projets.liste.map((p) => <Projet p={p} libelles={c.projets.libelles} v={c.visuels} />)}
       </section>
 
       <section id="parcours" aria-labelledby="t-parcours">
-        <h2 id="t-parcours">{c.parcours.titre}</h2>
+        <h2 class="apparait" id="t-parcours">{c.parcours.titre}</h2>
         <ol class="lignes">
           {c.parcours.liste.map((e) => (
             <li class="apparait"><span class="dates">{e.dates}</span><div><h3>{e.titre}, <a href={e.organisme.url}>{e.organisme.nom}</a></h3><p>{e.texte}</p></div></li>
@@ -103,17 +103,17 @@ const fiche = {
       </section>
 
       <section id="competences" aria-labelledby="t-competences">
-        <h2 id="t-competences">{c.competences.titre}</h2>
+        <h2 class="apparait" id="t-competences">{c.competences.titre}</h2>
         <dl class="lignes">
           {c.competences.liste.map((g) => <div class="apparait"><dt>{g.nom}</dt><dd>{g.valeurs}</dd></div>)}
         </dl>
       </section>
 
       <section id="contact" aria-labelledby="t-contact">
-        <h2 id="t-contact">{c.contact.titre}</h2>
-        <p class="apropos">{c.contact.texte}</p>
-        <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <div class="liens">
+        <h2 class="apparait" id="t-contact">{c.contact.titre}</h2>
+        <p class="apropos apparait">{c.contact.texte}</p>
+        <p class="mail apparait"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <div class="liens apparait">
           <button id="copier" type="button" hidden data-email={site.email} data-ok={c.actions.copie} data-echec={c.actions.echec}>{c.actions.copier}</button>
           <a href={site.linkedin}>LinkedIn</a>
           <a href={site.github}>GitHub</a>
