@@ -26,7 +26,7 @@ export const fr: Contenu = {
   apropos: {
     titre: 'À propos',
     texte:
-      'Je développe des applications web, du back-end à l’interface, depuis quatre ans : trois ans d’alternance, puis un an de CDD sur une plateforme SaaS. Je travaille avec des agents IA pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
+      'Je développe des applications web, du back-end à l’interface, depuis quatre ans : trois ans d’alternance, puis un an de CDD sur une plateforme SaaS. Je sais aussi travailler avec des agents IA pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
   },
   projets: {
     titre: 'Projets personnels',
@@ -85,25 +85,56 @@ export const fr: Contenu = {
     liste: [
       {
         dates: 'Janv. 2026 – janv. 2027',
-        titre: 'Développeur en CDD',
+        titre: 'Développeur backend en CDD',
         organisme: { nom: 'ISKERA', url: 'https://iskera.com/' },
         stack: 'TypeScript, NestJS, GraphQL, MongoDB, Redis, React',
-        texte:
-          'Sur une plateforme SaaS de gouvernance, risques et conformité, j’ai intégré DocuSign de bout en bout, créé des journaux d’audit et rendu les notifications disponibles en 6 langues. Je développe avec des agents IA, de la conception à la documentation.',
+        texte: 'Sur une plateforme SaaS de GRC (gouvernance, risques et conformité), j’ai\u00a0:',
+        points: [
+          {
+            titre: 'Conçu et développé un module de signature électronique avec DocuSign',
+            sous: [
+              'Module générique\u00a0: chaque client fait signer ses propres documents, sans développement spécifique',
+              'Suivi de l’avancement par signataire',
+              'Envoi automatique du document signé aux destinataires',
+            ],
+          },
+          'Créé des journaux d’audit',
+          'Rendu les notifications disponibles en 6 langues',
+          'Assuré la maintenance et les évolutions de la plateforme',
+          'Développé avec des agents IA, de la conception à la documentation',
+        ],
       },
       {
         dates: 'Oct. 2022 – août 2025',
         titre: 'Développeur en alternance',
         organisme: { nom: 'Pocket Result', url: 'https://pocketresult.com/' },
         stack: 'React, Redux, TypeScript, NestJS, GraphQL, MongoDB',
-        texte:
-          'J’ai commencé par le front-end React, puis élargi au back-end NestJS. Principal sujet : une application de gestion d’affaires et de travaux, avec planning, documents, droits d’accès, carte et diagramme de Gantt. J’ai aussi contribué aux exports PDF, Word et Excel.',
+        texte: 'Sur une application de gestion d’affaires et de travaux, pour un grand compte, j’ai\u00a0:',
+        points: [
+          {
+            titre: 'Développé l’essentiel du front-end React',
+            sous: [
+              'Suivi des dossiers\u00a0: délais, retards, tableau filtrable avec export Excel',
+              'Planning de travaux',
+              'Tableaux de bord\u00a0: carte, diagramme de Gantt et indicateurs',
+            ],
+          },
+          {
+            titre: 'Développé les principaux modules du back-end NestJS',
+            sous: [
+              'Gestion documentaire et droits d’accès par profil et par dossier',
+              'Envoi d’e-mails métier',
+            ],
+          },
+          'Contribué aux exports PDF, Word et Excel',
+        ],
       },
       {
         dates: '2023 – 2025',
         titre: 'Master Ingénierie du logiciel libre',
         organisme: { nom: 'Université du Littoral Côte d’Opale', url: 'https://www.univ-littoral.fr/' },
-        texte: 'À Calais, en alternance.',
+        texte:
+          'À Calais, en alternance. Développement web et mobile, design patterns, méthodes agiles et DevOps, autour du logiciel libre.',
       },
     ],
   },

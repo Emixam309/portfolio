@@ -1,4 +1,5 @@
 /** Structure d'une langue. Un passage « [[...]] » s'affiche comme un TODO visible. */
+/** Un poste peut détailler ses réalisations en liste (points, sur un ou deux niveaux), après la phrase d'introduction (texte). */
 /** Un projet est soit détaillé (problème, construction, choix), soit court (résumé seul). */
 export interface Projet {
   id: string;
@@ -31,7 +32,7 @@ export interface Contenu {
   actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string };
   apropos: { titre: string; texte: string };
   projets: { titre: string; libelles: { probleme: string; construit: string; choix: string }; liste: Projet[] };
-  parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; stack?: string; texte: string }[] };
+  parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; stack?: string; texte: string; points?: (string | { titre: string; sous: string[] })[] }[] };
   competences: { titre: string; liste: { nom: string; valeurs: string }[] };
   contact: { titre: string; texte: string };
   visuels: { phrase: { mots: string; qui: 'personnage' | 'narrateur' }[]; sources: { sites: { titre: string; genre: Brut; autreGenre?: string; tome: Brut; langue: Brut }[]; principal: number; champs: string[] }; etapes: string[]; chat: string[] };

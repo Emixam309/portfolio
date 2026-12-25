@@ -26,7 +26,7 @@ export const en: Contenu = {
   apropos: {
     titre: 'About',
     texte:
-      'I have been building web applications, from the back end to the interface, for four years: three years of work-study, then a one-year contract on a SaaS platform. I work with AI agents to design, code, test and document. At home, I host my own services and deployment pipeline.',
+      'I have been building web applications, from the back end to the interface, for four years: three years of work-study, then a one-year contract on a SaaS platform. I am also comfortable working with AI agents to design, code, test and document. At home, I host my own services and deployment pipeline.',
   },
   projets: {
     titre: 'Personal projects',
@@ -85,25 +85,56 @@ export const en: Contenu = {
     liste: [
       {
         dates: 'Jan 2026 – Jan 2027',
-        titre: 'Developer, fixed-term contract',
+        titre: 'Backend Developer, fixed-term contract',
         organisme: { nom: 'ISKERA', url: 'https://iskera.com/' },
         stack: 'TypeScript, NestJS, GraphQL, MongoDB, Redis, React',
-        texte:
-          'On a SaaS platform for governance, risk and compliance, I integrated DocuSign end to end, created audit logs and localised notifications in 6 languages. I work with AI agents, from design to documentation.',
+        texte: 'On a SaaS platform for GRC (governance, risk and compliance), I:',
+        points: [
+          {
+            titre: 'Designed and built an e-signature module with DocuSign',
+            sous: [
+              'Generic module: each client can have its own documents signed, with no custom development',
+              'Progress tracking per signer',
+              'Automatic delivery of the signed document to recipients',
+            ],
+          },
+          'Created audit logs',
+          'Localised notifications in 6 languages',
+          'Handled maintenance and enhancements of the platform',
+          'Worked with AI agents, from design to documentation',
+        ],
       },
       {
         dates: 'Oct 2022 – Aug 2025',
         titre: 'Apprentice developer',
         organisme: { nom: 'Pocket Result', url: 'https://pocketresult.com/' },
         stack: 'React, Redux, TypeScript, NestJS, GraphQL, MongoDB',
-        texte:
-          'I started on the React front end, then moved into the NestJS back end. Main focus: an application for managing projects and construction works, with scheduling, documents, access rights, a map and a Gantt chart. I also contributed to the PDF, Word and Excel exports.',
+        texte: 'On an application for managing projects and construction works, for a large corporate client, I:',
+        points: [
+          {
+            titre: 'Built most of the React front end',
+            sous: [
+              'Case tracking: deadlines, late cases, filterable table with Excel export',
+              'Works scheduling',
+              'Dashboards: map, Gantt chart and indicators',
+            ],
+          },
+          {
+            titre: 'Built the main modules of the NestJS back end',
+            sous: [
+              'Document management and access rights per profile and per case',
+              'Business emails',
+            ],
+          },
+          'Contributed to the PDF, Word and Excel exports',
+        ],
       },
       {
         dates: '2023 – 2025',
         titre: 'Master’s degree in Open Source Software Engineering',
         organisme: { nom: 'Université du Littoral Côte d’Opale', url: 'https://www.univ-littoral.fr/' },
-        texte: 'In Calais, France, as an apprentice.',
+        texte:
+          'In Calais, France, as an apprentice. Web and mobile development, design patterns, agile methods and DevOps, all built around open source software.',
       },
     ],
   },

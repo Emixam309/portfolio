@@ -93,7 +93,7 @@ const fiche = {
         <h2 class="apparait" id="t-parcours">{c.parcours.titre}</h2>
         <ol class="lignes">
           {c.parcours.liste.map((e) => (
-            <li class="apparait"><span class="dates">{e.dates}</span><div><h3>{e.titre}, <a href={e.organisme.url}>{e.organisme.nom}</a></h3>{e.stack && <p class="stack">{e.stack}</p>}<p>{e.texte}</p></div></li>
+            <li class="apparait"><span class="dates">{e.dates}</span><div><h3>{e.titre}, <a href={e.organisme.url}>{e.organisme.nom}</a></h3>{e.stack && <p class="stack">{e.stack}</p>}<p>{e.texte}</p>{e.points && <ul>{e.points.map((pt) => typeof pt === 'string' ? <li>{pt}</li> : <li>{pt.titre}<ul>{pt.sous.map((s) => <li>{s}</li>)}</ul></li>)}</ul>}</div></li>
           ))}
         </ol>
       </section>
