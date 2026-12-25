@@ -6,12 +6,12 @@ export const fr: Contenu = {
   image: '/og.png',
   autreLangue: { code: 'en', nom: 'English', chemin: '/en/' },
   meta: {
-    titre: 'Maxime Croisier, développeur logiciel et IA agentique',
+    titre: 'Maxime Croisier, Full-Stack Software Engineer',
     description:
-      'Développeur TypeScript, NestJS, GraphQL et React, spécialisé dans le développement assisté par agents IA. Lille, Calais, Boulogne-sur-Mer ou télétravail.',
+      'Développeur full-stack TypeScript, NestJS, GraphQL et React, quatre ans d’expérience, habitué au développement assisté par agents IA. Lille, Calais, Boulogne-sur-Mer ou télétravail.',
   },
   nom: 'Maxime Croisier',
-  accroche: 'Développeur logiciel · IA\u00a0agentique',
+  accroche: 'Full-Stack Software Engineer',
   technos: 'TypeScript, NestJS, GraphQL, React',
   recherche: 'Je cherche un poste de développeur à Lille, Calais, Boulogne-sur-Mer ou en télétravail.',
   nav: { projets: 'Projets', parcours: 'Parcours', competences: 'Compétences', contact: 'Contact' },
@@ -26,10 +26,10 @@ export const fr: Contenu = {
   apropos: {
     titre: 'À propos',
     texte:
-      'Je développe des applications web, du back-end à l’interface. Je cherche une équipe qui utilise l’IA : je travaille avec des agents pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
+      'Je développe des applications web, du back-end à l’interface, depuis quatre ans : trois ans d’alternance, puis un an de CDD sur une plateforme SaaS. Je travaille avec des agents IA pour concevoir, coder, tester et documenter. Chez moi, j’héberge mes propres services et ma chaîne de déploiement.',
   },
   projets: {
-    titre: 'Projets',
+    titre: 'Projets personnels',
     libelles: {
       probleme: 'Le problème',
       construit: 'Ce que j’ai construit',
@@ -50,7 +50,7 @@ export const fr: Contenu = {
           'L’analyse ne dépend pas des voix disponibles. Je peux changer une voix sans refaire l’annotation, et seuls les passages concernés sont régénérés. Les résumés gardent le fil d’un tome à l’autre.',
         autrement:
           'Poser une structure propre dès le départ. Le projet a commencé comme un brouillon et je prévois de le réécrire avant de publier le code.',
-        noteLien: 'Code publié après la réécriture.',
+        lien: { texte: 'Dépôt GitHub', url: 'https://github.com/Emixam309/fullcast-audiobook' },
       },
       {
         id: 'bibliotheque-mangas',
@@ -75,7 +75,7 @@ export const fr: Contenu = {
       },
       {
         id: 'bot-discord',
-        titre: 'Tavern Braves, un bot Discord',
+        titre: 'Un bot Discord pour mes amis',
         stack: 'TypeScript, discord.js, Redis, Ollama, Vitest, Docker',
         visuel: 'chat',
         resume:
@@ -113,11 +113,11 @@ export const fr: Contenu = {
   competences: {
     titre: 'Compétences',
     liste: [
-      { nom: 'IA', valeurs: 'Agents (Claude Code), workflows et automatisation, LLM locaux (Ollama)' },
-      { nom: 'Backend', valeurs: 'Node.js, NestJS, GraphQL, API REST, MongoDB, SQL, Redis. Notions de Python, C# et Java' },
+      { nom: 'IA', valeurs: 'Agents (Claude Code), workflows et automatisation' },
+      { nom: 'Backend', valeurs: 'Node.js, NestJS, GraphQL, API REST, MongoDB, SQL, Redis, Python' },
       { nom: 'Frontend', valeurs: 'TypeScript, React, HTML, CSS' },
       { nom: 'Outils et DevOps', valeurs: 'Git, Docker, Jest, GitHub Actions, GitLab CI' },
-      { nom: 'Auto-hébergement', valeurs: 'Unraid, Caddy, Authentik, Gitea, CrowdSec' },
+      { nom: 'Auto-hébergement', valeurs: 'Unraid, Proxmox, Caddy, Authentik, Gitea, CrowdSec' },
     ],
   },
   contact: { titre: 'Contact', texte: 'Un poste, une question ? Écrivez-moi.' },
