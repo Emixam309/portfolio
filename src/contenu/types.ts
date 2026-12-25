@@ -8,7 +8,6 @@ export interface Projet {
   probleme?: string;
   construit?: string;
   choix?: string;
-  autrement?: string;
   visuel: 'voix' | 'sources' | 'chaine' | 'chat';
   lien?: { texte: string; url: string };
   noteLien?: string;
@@ -31,7 +30,7 @@ export interface Contenu {
   nav: { projets: string; parcours: string; competences: string; contact: string };
   actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string };
   apropos: { titre: string; texte: string };
-  projets: { titre: string; libelles: { probleme: string; construit: string; choix: string; autrement: string }; liste: Projet[] };
+  projets: { titre: string; libelles: { probleme: string; construit: string; choix: string }; liste: Projet[] };
   parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; stack?: string; texte: string }[] };
   competences: { titre: string; liste: { nom: string; valeurs: string }[] };
   contact: { titre: string; texte: string };

@@ -34,7 +34,6 @@ export const fr: Contenu = {
       probleme: 'Le problème',
       construit: 'Ce que j’ai construit',
       choix: 'Un choix technique',
-      autrement: 'Ce que je referais autrement',
     },
     liste: [
       {
@@ -48,8 +47,6 @@ export const fr: Contenu = {
           'Une chaîne où des agents analysent le roman : ils résument l’histoire, repèrent qui parle et avec quelle émotion. Un script vérifie que le texte annoté est identique à l’original, puis les voix sont générées en local.',
         choix:
           'L’analyse ne dépend pas des voix disponibles. Je peux changer une voix sans refaire l’annotation, et seuls les passages concernés sont régénérés. Les résumés gardent le fil d’un tome à l’autre.',
-        autrement:
-          'Poser une structure propre dès le départ. Le projet a commencé comme un brouillon, que j’ai réécrit avant de publier le code.',
         lien: { texte: 'Dépôt GitHub', url: 'https://github.com/Emixam309/fullcast-audiobook' },
       },
       {

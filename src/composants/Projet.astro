@@ -19,7 +19,6 @@ const { p, libelles, v } = Astro.props;
     <div class="fiche">
       <div class="apparait"><h4>{libelles.construit}</h4><p><Texte t={p.construit} /></p></div>
       <div class="apparait"><h4>{libelles.choix}</h4><p><Texte t={p.choix} /></p></div>
-      {p.autrement && <div class="apparait"><h4>{libelles.autrement}</h4><p><Texte t={p.autrement} /></p></div>}
     </div>
   )}
   {(p.lien || p.noteLien) && (
