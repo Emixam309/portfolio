@@ -40,7 +40,8 @@ const fiche = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {}</script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={c.locale} />
@@ -63,7 +64,12 @@ const fiche = {
           <a href="#competences">{c.nav.competences}</a>
           <a href="#contact">{c.nav.contact}</a>
         </nav>
-        <a href={c.autreLangue.chemin} lang={c.autreLangue.code} hreflang={c.autreLangue.code}>{c.autreLangue.nom}</a>
+        <div class="outils">
+          <button id="theme" type="button" hidden aria-label={c.actions.theme} title={c.actions.theme}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+          </button>
+          <a href={c.autreLangue.chemin} lang={c.autreLangue.code} hreflang={c.autreLangue.code}>{c.autreLangue.nom}</a>
+        </div>
       </div>
       <div class="cadre presentation">
         <h1>

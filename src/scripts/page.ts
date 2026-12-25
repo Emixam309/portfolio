@@ -2,6 +2,17 @@ import { creerFond } from './fond';
 
 creerFond(document.querySelector<HTMLCanvasElement>('#fond')!);
 
+// Thème : le bouton inverse le thème affiché et retient le choix pour les prochaines visites.
+const racine = document.documentElement;
+const bascule = document.querySelector<HTMLButtonElement>('#theme')!;
+bascule.hidden = false;
+bascule.addEventListener('click', () => {
+  const clair = racine.dataset.theme ? racine.dataset.theme === 'clair' : matchMedia('(prefers-color-scheme: light)').matches;
+  racine.dataset.theme = clair ? 'sombre' : 'clair';
+  try { localStorage.setItem('theme', racine.dataset.theme); } catch { /* stockage refusé : le choix vaut pour cette page */ }
+  dispatchEvent(new Event('style-change'));
+});
+
 // Copie de l'adresse
 const copier = document.querySelector<HTMLButtonElement>('#copier')!;
 const etat = document.querySelector('#etat')!;

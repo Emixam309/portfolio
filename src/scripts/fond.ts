@@ -14,7 +14,7 @@ export function creerFond(canvas: HTMLCanvasElement) {
   let prochaine = 1500;
   let horloge = 0; // temps de l'animation, figé quand rien n'est animé
   let precedent = 0;
-  let un = [255, 181, 69];
+  let un = [255, 138, 92];
   let deux = [156, 196, 255];
   const souris = { x: 0.72, y: 0.55, cx: 0.72, cy: 0.55 };
 
@@ -108,5 +108,6 @@ export function creerFond(canvas: HTMLCanvasElement) {
   document.addEventListener('visibilitychange', relance);
   reduit.addEventListener('change', relance);
   addEventListener('style-change', couleurs);
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', couleurs);
   couleurs();
 }

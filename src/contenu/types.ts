@@ -29,7 +29,7 @@ export interface Contenu {
   technos: string;
   recherche: string;
   nav: { projets: string; parcours: string; competences: string; contact: string };
-  actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string };
+  actions: { cv: string; email: string; copier: string; copie: string; echec: string; contenu: string; theme: string };
   apropos: { titre: string; texte: string };
   projets: { titre: string; libelles: { probleme: string; construit: string; choix: string }; liste: Projet[] };
   parcours: { titre: string; liste: { dates: string; titre: string; organisme: { nom: string; url: string }; stack?: string; texte: string; points?: (string | { titre: string; sous: string[] })[] }[] };

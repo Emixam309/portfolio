@@ -5,7 +5,7 @@ const { url, navigateur, fermer } = await ouvrir();
 let echecs = 0;
 const test = (nom, ok, detail = '') => { if (!ok) echecs++; console.log(`${ok ? 'OK   ' : 'ÉCHEC'} ${nom}${ok ? '' : ` ${detail}`}`); };
 
-const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 900 } });
+const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
 const page = await ctx.newPage();
 const externes = [], erreurs = [];
 page.on('request', (r) => { if (!r.url().startsWith(url) && !r.url().startsWith('data:')) externes.push(r.url()); });
@@ -71,16 +71,33 @@ for (const chemin of ['', 'en/']) for (const largeur of [320, 390, 768, 1280]) {
 }
 
 const calme = await navigateur.newContext({ reducedMotion: 'reduce' });
-for (const [palette, chemin] of [['ambre', ''], ['glace', ''], ['ambre', 'en/'], ['ambre', '404.html']]) {
+for (const [palette, chemin] of [['ambre', ''], ['glace', ''], ['ambre', 'en/'], ['ambre', '404.html']]) for (const theme of ['dark', 'light']) {
   const p = await calme.newPage();
-  await p.goto(url + chemin);
+  await p.emulateMedia({ colorScheme: theme });
   await p.evaluate((v) => { document.documentElement.dataset.palette = v; }, palette);
+  await p.goto(url + chemin);
   const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
-  test(`accessibilité axe (${palette}, /${chemin})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
+  test(`accessibilité axe (${palette}, ${theme === 'dark' ? 'sombre' : 'clair'}, /${chemin})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
   await p.close();
 }
 const p = await calme.newPage();
 await p.goto(url);
+// Thème : sombre ou clair selon le réglage du visiteur.
+const fondPage = async (theme) => { await p.emulateMedia({ colorScheme: theme }); return p.evaluate(() => getComputedStyle(document.body).backgroundColor); };
+const fonds = [await fondPage('dark'), await fondPage('light')];
+test('thème clair ou sombre selon le visiteur', fonds.join() === 'rgb(18, 16, 13),rgb(250, 248, 246)', fonds.join(' / '));
+// Bouton de thème : il inverse le thème, et le choix survit au rechargement.
+await p.emulateMedia({ colorScheme: 'dark' });
+const fondActuel = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+await p.click('#theme');
+const choisi = await fondActuel();
+await p.reload();
+const garde = await fondActuel();
+await p.click('#theme');
+const retour = await fondActuel();
+await p.evaluate(() => localStorage.removeItem('theme'));
+await p.reload();
+test('bouton de thème, choix conservé au rechargement', [choisi, garde, retour].join() === [fonds[1], fonds[1], fonds[0]].join(), [choisi, garde, retour].join(' / '));
 await p.keyboard.press('Tab');
 test('lien d’évitement au premier Tab', await p.evaluate(() => document.activeElement.className === 'evitement'));
 test('animations coupées sur demande', await p.evaluate(() => document.getAnimations().length === 0));

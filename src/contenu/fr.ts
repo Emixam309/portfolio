@@ -22,6 +22,7 @@ export const fr: Contenu = {
     copie: 'Adresse copiée',
     echec: 'Copie impossible',
     contenu: 'Aller au contenu',
+    theme: 'Changer de thème (clair ou sombre)',
   },
   apropos: {
     titre: 'À propos',
