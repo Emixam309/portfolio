@@ -49,7 +49,7 @@ export const fr: Contenu = {
         choix:
           'L’analyse ne dépend pas des voix disponibles. Je peux changer une voix sans refaire l’annotation, et seuls les passages concernés sont régénérés. Les résumés gardent le fil d’un tome à l’autre.',
         autrement:
-          'Poser une structure propre dès le départ. Le projet a commencé comme un brouillon et je prévois de le réécrire avant de publier le code.',
+          'Poser une structure propre dès le départ. Le projet a commencé comme un brouillon, que j’ai réécrit avant de publier le code.',
         lien: { texte: 'Dépôt GitHub', url: 'https://github.com/Emixam309/fullcast-audiobook' },
       },
       {

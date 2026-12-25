@@ -49,7 +49,7 @@ export const en: Contenu = {
         choix:
           'The analysis does not depend on the available voices. I can change a voice without redoing the annotation, and only the affected passages are regenerated. The summaries keep track of the story from one volume to the next.',
         autrement:
-          'Set up a clean structure from the start. The project began as a draft, and I plan to rewrite it before publishing the code.',
+          'Set up a clean structure from the start. The project began as a draft, which I rewrote before publishing the code.',
         lien: { texte: 'GitHub repository', url: 'https://github.com/Emixam309/fullcast-audiobook' },
       },
       {
