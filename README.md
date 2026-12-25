@@ -8,7 +8,7 @@ Il faut Node.js 22.12 ou plus récent.
 
 ```sh
 npm ci
-npm run dev       # http://localhost:4321, avec un sélecteur de style en bas de page
+npm run dev       # http://localhost:4321
 npm run build     # vérifie les types et construit dist/
 npm run preview   # sert dist/
 ```
@@ -25,7 +25,7 @@ Pour `npm run fuites`, créer un fichier `.fuites-locales` avec un terme interdi
 ## Modifier le site
 
 - **Textes :** `src/contenu/fr.ts` et `src/contenu/en.ts`, à modifier ensemble. Un passage `[[...]]` s'affiche comme un TODO.
-- **Liens, CV et style :** `src/config.ts`. Pour le CV, déposer un PDF **sans téléphone ni adresse** dans `public/` et renseigner `cv`.
+- **Liens et CV :** `src/config.ts`. Pour le CV, déposer un PDF **sans téléphone ni adresse** dans `public/` et renseigner `cv`.
 
 ## Docker
 

@@ -6,15 +6,12 @@
   --un: #ff8a5c;
   --deux: #ffc56b;
 }
-[data-palette='glace'] { --sombre: #0a0f16; --un: #dfeaff; --deux: #7ba6e0; }
 /* Thème clair : --sombre reste la couleur du fond, --encre celle du texte.
    Il suit le réglage du visiteur, sauf s'il a choisi un thème avec le bouton (data-theme). */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='sombre']) { color-scheme: light; --encre: #14161a; --sombre: #faf8f6; --un: #b23a12; --deux: #7a4a12; }
-  [data-palette='glace']:not([data-theme='sombre']) { --sombre: #f5f8fc; --un: #1f4e8c; --deux: #2b5f9e; }
 }
 :root[data-theme='clair'] { color-scheme: light; --encre: #14161a; --sombre: #faf8f6; --un: #b23a12; --deux: #7a4a12; }
-[data-palette='glace'][data-theme='clair'] { --sombre: #f5f8fc; --un: #1f4e8c; --deux: #2b5f9e; }
 body {
   --carte: color-mix(in srgb, var(--un) 6%, var(--sombre));
   --vue: color-mix(in srgb, var(--un) 12%, var(--sombre));

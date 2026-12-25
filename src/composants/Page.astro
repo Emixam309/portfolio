@@ -2,10 +2,9 @@
 import '@fontsource-variable/outfit/wght.css';
 import police from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import { site, style } from '../config';
+import { site } from '../config';
 import type { Contenu } from '../contenu/types';
 import Projet from './Projet.astro';
-import Reglages from './Reglages.astro';
 import Texte from './Texte.astro';
 
 interface Props { c: Contenu }
@@ -27,7 +26,7 @@ const fiche = {
 };
 ---
 <!doctype html>
-<html lang={c.langue} data-palette={style.palette}>
+<html lang={c.langue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,7 +128,6 @@ const fiche = {
       </section>
     </main>
     <footer class="cadre">© {new Date().getFullYear()} {c.nom}</footer>
-    {import.meta.env.DEV && <Reglages />}
     <script>import '../scripts/page';</script>
   </body>
 </html>

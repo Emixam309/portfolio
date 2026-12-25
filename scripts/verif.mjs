@@ -71,13 +71,12 @@ for (const chemin of ['', 'en/']) for (const largeur of [320, 390, 768, 1280]) {
 }
 
 const calme = await navigateur.newContext({ reducedMotion: 'reduce' });
-for (const [palette, chemin] of [['ambre', ''], ['glace', ''], ['ambre', 'en/'], ['ambre', '404.html']]) for (const theme of ['dark', 'light']) {
+for (const chemin of ['', 'en/', '404.html']) for (const theme of ['dark', 'light']) {
   const p = await calme.newPage();
   await p.emulateMedia({ colorScheme: theme });
-  await p.evaluate((v) => { document.documentElement.dataset.palette = v; }, palette);
   await p.goto(url + chemin);
   const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']).analyze();
-  test(`accessibilité axe (${palette}, ${theme === 'dark' ? 'sombre' : 'clair'}, /${chemin})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
+  test(`accessibilité axe (${theme === 'dark' ? 'sombre' : 'clair'}, /${chemin})`, !violations.length, violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ; ')}`).join(' | '));
   await p.close();
 }
 const p = await calme.newPage();
